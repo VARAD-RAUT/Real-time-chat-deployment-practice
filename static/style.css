@@ -1,0 +1,32 @@
+:root{
+  --bg:#0f1720;
+  --panel:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#6ee7b7;
+  --self:#2b3948;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e6eef6;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif;height:100vh;display:flex;align-items:center;justify-content:center}
+.chat-wrapper{width:100%;max-width:900px;height:90vh;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#07101a, #08131a);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+.topbar{padding:18px 20px;font-weight:600;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.03)}
+.chat-container{flex:1;display:flex;overflow:hidden}
+.messages{flex:1;padding:20px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.composer{display:flex;padding:12px;border-top:1px solid rgba(255,255,255,0.03);gap:8px}
+.composer input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.02);color:inherit}
+.composer button{padding:10px 16px;border-radius:10px;border:none;background:var(--accent);color:#042023;font-weight:600;cursor:pointer}
+.bubble{max-width:72%;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);backdrop-filter:blur(6px)}
+.bubble.self{margin-left:auto;background:var(--self)}
+.meta{font-size:12px;color:var(--muted);margin-top:6px}
+.notification{opacity:0.85;font-size:13px;color:var(--muted);text-align:center}
+
+.typing-container{padding:0 20px 6px 20px}
+.typing{color:var(--muted);font-size:13px;height:18px;opacity:0;transform:translateY(6px);transition:opacity 220ms ease, transform 220ms ease}
+.typing.show{opacity:1;transform:translateY(0)}
+.typing .dot{display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--muted);opacity:0.65}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6)}
+.modal-content{background:var(--panel);padding:24px;border-radius:12px;min-width:320px;text-align:center}
+.modal input{width:100%;padding:10px;margin-top:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.01);color:inherit}
+.modal button{margin-top:12px;padding:10px 14px;border-radius:8px;border:none;background:var(--accent);color:#042023;cursor:pointer}
+
+@media (max-width:600px){.chat-wrapper{height:100vh;border-radius:0}}
